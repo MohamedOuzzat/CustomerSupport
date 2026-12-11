@@ -1,0 +1,14 @@
+torch>=2.1.0
+transformers>=4.45,<5
+datasets>=3.0
+accelerate>=1.1
+bitsandbytes>=0.44
+peft>=0.13
+trl>=0.12,<1
+huggingface_hub>=0.26
+pandas
+numpy
+scikit-learn
+seaborn
+matplotlib
+rouge-score
