@@ -1,3 +1,6 @@
+import os 
+OUTPUT_DIR = "../outputs/qlora_customer_support"
+ADAPTER_DIR = os.path.join(OUTPUT_DIR, "final_adapter")
 SYSTEM_PROMPT = """
 You are an e-commerce customer support assistant.
 
