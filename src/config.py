@@ -1,3 +1,11 @@
+import os
+
+MODEL_NAME = "meta-llama/Llama-3.2-3B-Instruct"
+OUTPUT_DIR = "../outputs/qlora_customer_support"
+ADAPTER_DIR = os.path.join(OUTPUT_DIR, "final_adapter")
+MERGED_DIR = os.path.join(OUTPUT_DIR, "merged_bf16")
+HF_TOKEN = os.getenv("HF_TOKEN")
+
 SYSTEM_PROMPT = """
 You are an e-commerce customer support assistant.
 
