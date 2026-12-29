@@ -1,7 +1,11 @@
 import os
+from pathlib import Path
 
 MODEL_NAME = "meta-llama/Llama-3.2-3B-Instruct"
-OUTPUT_DIR = "../outputs/qlora_customer_support"
+ROOT_DIR = Path(__file__).resolve().parent.parent
+DATA_DIR = ROOT_DIR / "data" / "processed"
+# Absolute, so notebooks and the API resolve the same folder from any directory
+OUTPUT_DIR = os.getenv("OUTPUT_DIR", str(ROOT_DIR / "outputs" / "qlora_customer_support"))
 ADAPTER_DIR = os.path.join(OUTPUT_DIR, "final_adapter")
 MERGED_DIR = os.path.join(OUTPUT_DIR, "merged_bf16")
 HF_TOKEN = os.getenv("HF_TOKEN")

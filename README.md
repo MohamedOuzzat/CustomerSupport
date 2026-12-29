@@ -36,3 +36,41 @@ runs generation smoke tests.
 The merge notebook exports the adapter into a standalone BF16 model under
 `outputs/qlora_customer_support/merged_bf16/` and compares its response with
 the adapter model.
+## Run the app (Relay)
+
+The web app is **Relay** (rename it in `web/lib/brand.ts`). It needs two terminals.
+
+API, from the project root:
+
+```powershell
+venv\Scripts\python -m uvicorn api.main:app --port 8010
+```
+
+Web app, from `web/` (Node 20.9 or newer), then open <http://localhost:3000>:
+
+```powershell
+npm install
+npm run dev
+```
+
+Set `API_URL` for the web app if the API runs elsewhere, for example on a GPU server.
+The API has no authentication, so do not expose it to the internet as it is.
+
+### Which engine answers
+
+`ENGINE=auto` (default) uses the first model found: `MODEL_PATH`, then
+`outputs/qlora_customer_support/merged_bf16/`, then `.../final_adapter/`.
+With none of them it falls back to **dataset retrieval**: it classifies the intent
+and returns the closest answer from the training split. The status line in the app
+shows which one is running. `ENGINE=retrieval` forces the fallback.
+
+To use the fine-tuned model, finish notebook 06 on a GPU and copy `final_adapter/`
+(or `merged_bf16/` from notebook 07) into `outputs/qlora_customer_support/`.
+
+## Checks
+
+```powershell
+venv\Scripts\python -m unittest discover tests
+venv\Scripts\python -m src.evaluate router
+venv\Scripts\python -m src.evaluate model --limit 100
+```

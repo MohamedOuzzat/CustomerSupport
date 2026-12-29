@@ -12,3 +12,6 @@ scikit-learn
 seaborn
 matplotlib
 rouge-score
+fastapi>=0.110
+uvicorn[standard]>=0.29
+httpx>=0.27
