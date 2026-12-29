@@ -5,6 +5,7 @@ import { humanize, streamChat, type Health, type Message, type Topic } from "@/l
 import { BRAND } from "@/lib/brand";
 import Icon from "./Icons";
 import Reply from "./Reply";
+import SilkBackground from "./SilkBackground";
 
 const STARTERS = [
   { label: "Track an order", text: "Where is my order? My order number is 12345." },
@@ -130,6 +131,7 @@ export default function Chat() {
 
   return (
     <div className="app">
+      <SilkBackground />
       <aside className={drawer ? "rail open" : "rail"}>
         <div className="rail-head">
           <div className="brand">
